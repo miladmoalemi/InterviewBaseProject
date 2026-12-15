@@ -332,7 +332,6 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
-  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -340,6 +339,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &1539332795
 GameObject:
   m_ObjectHideFlags: 0
@@ -749,7 +749,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2056789726036502899, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 746.15
+      value: 708.65
       objectReference: {fileID: 0}
     - target: {fileID: 2056789726036502899, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_SizeDelta.y
@@ -757,7 +757,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2056789726036502899, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 373.075
+      value: 354.325
       objectReference: {fileID: 0}
     - target: {fileID: 2056789726036502899, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -797,7 +797,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3736137597138218525, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 855.815
+      value: 818.315
       objectReference: {fileID: 0}
     - target: {fileID: 3736137597138218525, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -893,7 +893,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8168750553086592557, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 965.48004
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8168750553086592557, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_SizeDelta.y
@@ -901,11 +901,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8168750553086592557, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 482.74002
+      value: 463.99002
       objectReference: {fileID: 0}
     - target: {fileID: 8168750553086592557, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8325620421083219001, guid: 72675503d05941e44a87038322da5a7b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -83
       objectReference: {fileID: 0}
     - target: {fileID: 8766278257900702579, guid: 72675503d05941e44a87038322da5a7b, type: 3}
       propertyPath: m_SizeDelta.x

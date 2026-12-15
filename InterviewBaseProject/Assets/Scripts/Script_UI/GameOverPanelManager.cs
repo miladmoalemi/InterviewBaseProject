@@ -1,4 +1,5 @@
 
+using GameCore;
 using ScriptableObjects.GameEvents;
 using ScriptableObjects.Services;
 using TMPro;
@@ -9,6 +10,8 @@ namespace UI
     public class GameOverPanelManager : MonoBehaviour
     {
        [SerializeField] private IntEvent OnScoreChanged;
+       [SerializeField] private RunCoinReward coinReward;
+       [SerializeField] private TextMeshProUGUI coinRewardText;
 
        
        [SerializeField] private TextMeshProUGUI playerNameText;
@@ -27,10 +30,17 @@ namespace UI
        private void OnEnable()
        {
            OnScoreChanged.OnEventRaised += OnScoreChange;
+           coinReward.RewardGranted += ShowReward;
        }
        private void OnDisable()
        {
            OnScoreChanged.OnEventRaised -= OnScoreChange;
+           coinReward.RewardGranted -= ShowReward;
+       }
+
+       private void ShowReward(int earned)
+       {
+           coinRewardText.text = $"+{earned} Coins    <size=80%>Total : {PlayerPrefsSaveService.Main.Coins.Balance}</size>";
        }
 
        private void OnScoreChange(int score)

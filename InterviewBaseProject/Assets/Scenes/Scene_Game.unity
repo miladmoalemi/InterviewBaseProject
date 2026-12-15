@@ -374,6 +374,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1118366379}
   - component: {fileID: 1118366380}
+  - component: {fileID: 1118366381}
   m_Layer: 0
   m_Name: GameSceneManager
   m_TagString: Untagged
@@ -414,6 +415,32 @@ MonoBehaviour:
   playerNameText: {fileID: 1049459593}
   playerScoreText: {fileID: 1055529421}
   playerHighScoreText: {fileID: 1181779007}
+--- !u!114 &1118366381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118366377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a03e3f58599f403b80c95c4c0aa0f18e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  onBallStartMoving: {fileID: 11400000, guid: 30e25eb3e35a48e4eaf85de946547ee8, type: 2}
+  onScoreChanged: {fileID: 11400000, guid: db30db1ce9eefb04ab40230346534c26, type: 2}
+  onGameEnded: {fileID: 11400000, guid: 5ccc7e5964b70384f887f7cae16219e1, type: 2}
+--- !u!114 &1883447764 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8325620421083219023, guid: 97e87851f85118e49abf4bfdafd5166a, type: 3}
+  m_PrefabInstance: {fileID: 2636724675807617647}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!114 &1181779007 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4559207237458131352, guid: 7def8176acab13a44a6e0cb4be90725b, type: 3}
@@ -527,6 +554,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OnScoreChanged: {fileID: 11400000, guid: db30db1ce9eefb04ab40230346534c26, type: 2}
+  coinReward: {fileID: 1118366381}
+  coinRewardText: {fileID: 1883447764}
   playerNameText: {fileID: 1047216695}
   playerScoreText: {fileID: 1883447763}
   playerHighScoreText: {fileID: 1264824771}

@@ -27,3 +27,6 @@ Thumbs.db
 # Developer Needs
 Assets/files/
 Assets/files.meta
+
+.vs/
+**/.vs/

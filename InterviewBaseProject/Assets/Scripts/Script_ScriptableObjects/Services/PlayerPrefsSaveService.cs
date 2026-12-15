@@ -1,3 +1,4 @@
+using Currency;
 using Export;
 using UnityEngine;
 
@@ -18,6 +19,14 @@ namespace ScriptableObjects.Services
             }
         }
         private static PlayerPrefsSaveService _main;
+        public PlayerCoins Coins { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void LoadCoins()
+        {
+            Debug.Log("LoadCoins");
+            Main.Coins = new PlayerCoins(Main);
+        }
 
         
         public void SaveInt(string key, int value)
