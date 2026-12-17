@@ -19,6 +19,16 @@ namespace Currency
             _coins = CurrencyFactory.Create(CurrencyType.Coin, Math.Max(0, save.LoadInt(BalanceKey)));
         }
 
+        internal bool TryPurchase(int price, string inventoryKey, int quantity)
+        {
+            if (!_coins.Spend(price))
+                return false;
+
+            _save.SaveInts(BalanceKey, Balance, inventoryKey, quantity);
+            BalanceChanged?.Invoke(Balance);
+            return true;
+        }
+
         public int GrantReward(long amount)
         {
             if (amount <= 0 || Balance == int.MaxValue)

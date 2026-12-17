@@ -1,5 +1,6 @@
 using Currency;
 using Export;
+using Shop;
 using UnityEngine;
 
 namespace ScriptableObjects.Services
@@ -21,11 +22,13 @@ namespace ScriptableObjects.Services
         private static PlayerPrefsSaveService _main;
         public PlayerCoins Coins { get; private set; }
 
+        public ShopService Shop { get; private set; }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void LoadCoins()
+        private static void LoadPlayerData()
         {
-            Debug.Log("LoadCoins");
             Main.Coins = new PlayerCoins(Main);
+            Main.Shop = new ShopService(Main);
         }
 
         
@@ -34,6 +37,13 @@ namespace ScriptableObjects.Services
             PlayerPrefs.SetInt(key, value);
             PlayerPrefs.Save();
             PlayerDataJsonExporter.SaveJsonFromPlayerPrefs();
+        }
+
+        // Commit both sides of a purchase before notifying balance listeners.
+        internal void SaveInts(string firstKey, int firstValue, string secondKey, int secondValue)
+        {
+            PlayerPrefs.SetInt(firstKey, firstValue);
+            SaveInt(secondKey, secondValue);
         }
 
         public int LoadInt(string key, int defaultValue = 0)

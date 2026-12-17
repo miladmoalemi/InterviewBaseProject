@@ -2,6 +2,8 @@ using DG.Tweening;
 using ScriptableObjects.GameEvents;
 using UnityEngine;
 using TMPro;
+using ScriptableObjects.Services;
+using Shop;
 
 
 namespace UI
@@ -35,11 +37,21 @@ namespace UI
 
         private void Awake()
         {
+            // Apply before BallController.Start captures its respawn color.
+            ApplyTheme(ball, ShopItemCategory.PlayerTheme);
+            ApplyTheme(ring, ShopItemCategory.WorldTheme);
             if (ball != null) ballStartPos = ball.transform.position;
             if (ring != null) ringStartScale = ring.transform.localScale;
             if (scoreText != null) scoreTextStartPos = scoreText.transform.position;
             if (highScoreText != null) highScoreTextStartPos = highScoreText.transform.position;
             if (playerNameText != null) playerNameStartPos = playerNameText.transform.position;
+        }
+
+        private static void ApplyTheme(GameObject target, ShopItemCategory category)
+        {
+            ShopItem theme = PlayerPrefsSaveService.Main.Shop.Equipped(category);
+            if (theme != null && target != null && target.TryGetComponent(out SpriteRenderer sprite))
+                sprite.color = theme.Tint;
         }
 
         private void OnEnable()

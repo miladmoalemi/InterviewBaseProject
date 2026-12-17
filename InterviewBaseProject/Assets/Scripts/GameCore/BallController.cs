@@ -1,6 +1,9 @@
 using DG.Tweening;
 using Enums;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using System.Collections.Generic;
 using ScriptableObjects.GameEvents;
 
 namespace GameCore
@@ -29,6 +32,9 @@ namespace GameCore
         [SerializeField] private float dieRotationTime = 0.5f;
         [SerializeField] private float dieFadeTime = 0.5f;
 
+        public RunPowerUps PowerUps { get; } = new RunPowerUps();
+
+        private readonly List<RaycastResult> _hits = new List<RaycastResult>();
         private int _score;
         private float angle;
         private float radius;
@@ -57,6 +63,8 @@ namespace GameCore
 
         private void OnDisable()
         {
+            canMove = false;
+            PowerUps.End();
             OnGameEnded.OnEventRaised -= Die;
             OnStartMoving.OnEventRaised -= StartMovement;
         }
@@ -64,6 +72,7 @@ namespace GameCore
         private void StartMovement()
         {
             canMove = true;
+            PowerUps.Begin();
         }
 
         private void Update()
@@ -77,7 +86,7 @@ namespace GameCore
             angle += speed * Time.deltaTime;
             angle %= 360f;
 
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) && !PressedButton())
             {
                 AudioManger.AudioManager.Instance.PlaySFX(SoundType.Move);
                 isInside = !isInside;
@@ -90,16 +99,31 @@ namespace GameCore
             transform.position = center.position + new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0) * radius;
         }
 
+        // Raycast the current press instead of relying on the EventSystem's last frame.
+        private bool PressedButton()
+        {
+            var events = EventSystem.current;
+            if (events == null)
+                return false;
+
+            var pointer = new PointerEventData(events) { position = Input.mousePosition };
+            events.RaycastAll(pointer, _hits);
+            return _hits.Count > 0 && _hits[0].gameObject.GetComponentInParent<Button>() != null;
+        }
+
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (!canMove)
                 return;
 
             if (other.CompareTag("Obsticle"))
-                OnGameEnded.Raise();
+            {
+                if (!PowerUps.AbsorbCollision())
+                    OnGameEnded.Raise();
+            }
             else
             {
-                _score += increasedScoreByPickingStars;
+                _score += increasedScoreByPickingStars * PowerUps.ScoreMultiplier;
                 OnScoreChanged.Raise(_score);
                 AudioManger.AudioManager.Instance.PlaySFX(SoundType.Score);
             }
@@ -107,6 +131,8 @@ namespace GameCore
 
         private void Die()
         {
+            canMove = false;
+            PowerUps.End();
             AudioManger.AudioManager.Instance.PlaySFX(SoundType.Explosion);
             speed = 0;
 
@@ -135,7 +161,6 @@ namespace GameCore
                 radius = outsideRadius* transform.parent.localScale.x;
                 transform.localScale = _firstLocalScale;
                 isInside = false;
-                canMove = false;
                 speed = _firstSpeed;
                 _score = 0;
             });

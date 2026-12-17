@@ -1,0 +1,101 @@
+{
+  "sections": [
+    {
+      "id": "power-ups",
+      "displayName": "Power-Ups",
+      "displayOrder": 10,
+      "items": [
+        {
+          "id": "shield",
+          "displayName": "Shield",
+          "description": "Protect the ball from one obstacle collision.",
+          "category": "PowerUp",
+          "coinPrice": 2,
+          "iconKey": "Shop/Icons/shield",
+          "displayOrder": 10,
+          "isAvailable": true
+        },
+        {
+          "id": "double-score",
+          "displayName": "Double Score",
+          "description": "Double the score earned from collected stars for a limited time.",
+          "category": "PowerUp",
+          "coinPrice": 3,
+          "iconKey": "Shop/Icons/double-score",
+          "durationSeconds": 10,
+          "displayOrder": 20,
+          "isAvailable": true
+        },
+        {
+          "id": "star-magnet",
+          "displayName": "Star Magnet",
+          "description": "Attract nearby stars toward the ball for a limited time.",
+          "category": "PowerUp",
+          "coinPrice": 3,
+          "iconKey": "Shop/Icons/star-magnet",
+          "durationSeconds": 10,
+          "displayOrder": 30,
+          "isAvailable": true
+        }
+      ]
+    },
+    {
+      "id": "player-themes",
+      "displayName": "Player Themes",
+      "displayOrder": 20,
+      "items": [
+        {
+          "id": "coral",
+          "displayName": "Coral",
+          "description": "Give the ball a warm coral finish.",
+          "category": "PlayerTheme",
+          "coinPrice": 5,
+          "iconKey": "Shop/Icons/ball",
+          "tint": "#FF635E",
+          "displayOrder": 10,
+          "isAvailable": true
+        },
+        {
+          "id": "glacier",
+          "displayName": "Glacier",
+          "description": "Give the ball an icy blue finish.",
+          "category": "PlayerTheme",
+          "coinPrice": 4,
+          "iconKey": "Shop/Icons/ball",
+          "tint": "#27B9E6",
+          "displayOrder": 20,
+          "isAvailable": true
+        }
+      ]
+    },
+    {
+      "id": "world-themes",
+      "displayName": "World Themes",
+      "displayOrder": 30,
+      "items": [
+        {
+          "id": "sunset",
+          "displayName": "Sunset",
+          "description": "Paint the ring sunset orange.",
+          "category": "WorldTheme",
+          "coinPrice": 3,
+          "iconKey": "Shop/Icons/ring",
+          "tint": "#EF792C",
+          "displayOrder": 10,
+          "isAvailable": true
+        },
+        {
+          "id": "midnight",
+          "displayName": "Midnight",
+          "description": "Paint the ring midnight violet.",
+          "category": "WorldTheme",
+          "coinPrice": 2,
+          "iconKey": "Shop/Icons/ring",
+          "tint": "#523C99",
+          "displayOrder": 20,
+          "isAvailable": true
+        }
+      ]
+    }
+  ]
+}
