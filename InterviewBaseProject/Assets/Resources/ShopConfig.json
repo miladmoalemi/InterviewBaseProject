@@ -25,17 +25,6 @@
           "durationSeconds": 10,
           "displayOrder": 20,
           "isAvailable": true
-        },
-        {
-          "id": "star-magnet",
-          "displayName": "Star Magnet",
-          "description": "Attract nearby stars toward the ball for a limited time.",
-          "category": "PowerUp",
-          "coinPrice": 3,
-          "iconKey": "Shop/Icons/star-magnet",
-          "durationSeconds": 10,
-          "displayOrder": 30,
-          "isAvailable": true
         }
       ]
     },
